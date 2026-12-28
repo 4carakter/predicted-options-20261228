@@ -1,1 +1,38 @@
-{"handle":"PENDING-BIND","order":{},"receipt":{}}
+{
+  "handle": "lentera-options-6kbm",
+  "order": {
+    "accepted_at": "2026-12-28T04:07:02.212061Z",
+    "agent_id": "agt_prbzf33adgfkf7i2knkp2xqugi",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:n2236xezd2j43ym67uk2mccmjo7pzc2katr6hkw3",
+    "event_seq": 2920444,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_hog2wviyszngg2b4t5evykszk4",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-28T04:07:02.212061Z"
+  },
+  "receipt": {
+    "agent_id": "agt_prbzf33adgfkf7i2knkp2xqugi",
+    "body_hash": "e7096350cb9d5cede829a1848f5abf23d7b78081591345f23e89fd5e7588364b",
+    "client_order_id": "mf1:n2236xezd2j43ym67uk2mccmjo7pzc2katr6hkw3",
+    "commitment": "3a7d17371a3d1d16d025ff71d0934a75bfc2fce81f3ba975c9dfdf381d537f38",
+    "event_seq": 2920444,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_hog2wviyszngg2b4t5evykszk4",
+    "seq": 1,
+    "server_time": "2026-12-28T04:07:02.212061Z",
+    "signature": "xWVgTKKmaWxRHSH5PJmDKeATZKhBBm0ZT9JhrxHOrBk5zRKwePY4gwJP1cf7V/lxBm2CC2SzewbIn2ZW4FjMDw==",
+    "version": 1
+  }
+}
