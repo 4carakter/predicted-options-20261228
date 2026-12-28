@@ -6,8 +6,8 @@ import { api, placeOrder, getJson, loadState, saveState, trendScore, sleep, KEY 
 if (!KEY) { console.error("CT_API_KEY required"); process.exit(1); }
 const state = loadState();
 const MAX_PREMIUM_USD = 700;      // per position, ~0.7% of the $100k paper book
-const TAKE_PROFIT = 0.45, STOP_LOSS = -0.35, MAX_HOLD_MS = 48 * 3600e3;
-const COOLDOWN_MS = 20 * 60e3;
+const TAKE_PROFIT = 0.45, STOP_LOSS = -0.35, MAX_HOLD_MS = 24 * 3600e3;
+const COOLDOWN_MS = 10 * 60e3;
 
 async function krakenCloses(pair) {
   const d = await getJson(`https://api.kraken.com/0/public/OHLC?pair=${pair}&interval=60`);
@@ -53,7 +53,7 @@ async function pickContract(currency, score) {
 
 async function positions() {
   const d = await api("/v1/positions");
-  return d.positions || d || [];
+  return d.items || d.positions || [];
 }
 
 async function manageExits() {
@@ -91,13 +91,13 @@ async function usListedOnce() {
 async function cycle() {
   await manageExits();
   await usListedOnce().catch((e) => console.error("usListed", e.message));
-  if (Object.keys(state.open).length >= 2) return;
+  if (Object.keys(state.open).length >= 3) return;
   if (Date.now() - state.lastTradeAt < COOLDOWN_MS) return;
   for (const [currency, pair] of [["BTC", "XBTUSD"], ["ETH", "ETHUSD"]]) {
     const closes = await krakenCloses(pair);
     const score = trendScore(closes);
     console.log(currency, "trend", score.toFixed(3));
-    if (Math.abs(score) < 0.35) continue;
+    if (Math.abs(score) < 0.25) continue;
     const pick = await pickContract(currency, score);
     if (!pick) continue;
     await placeOrder(state, { symbol: pick.symbol, asset_class: "option", side: "buy", qty: pick.qty, type: "market", position_effect: "open" });
